@@ -3594,11 +3594,7 @@ clearDateButton.addEventListener(
 // =========================
 
 
-document
-    .getElementById("printPlanButton")
-    .addEventListener(
-        "click",
-        function() {
+function createPlanDocumentWindow() {
 
             const summary =
                 document
@@ -3893,23 +3889,162 @@ ${planContent}
             `);
 
 
-            printWindow.document.close();
+printWindow.document.close();
+
+return printWindow;
+
+}
+
+// =========================
+// Print Patient Plan
+// =========================
+
+document
+    .getElementById("printPlanButton")
+    .addEventListener("click", function() {
+
+        const printWindow = createPlanDocumentWindow();
+
+        printWindow.focus();
+
+        setTimeout(function() {
+
+            printWindow.print();
+
+        }, 500);
+
+    });
 
 
-            printWindow.focus();
 
 
-            setTimeout(
-                function() {
 
-                    printWindow.print();
+// =========================
+// Download Patient Plan PDF
+// =========================
 
-                },
-                500
+document
+    .getElementById("downloadPDFButton")
+    .addEventListener("click", function() {
+
+        if (typeof html2pdf === "undefined") {
+            alert("PDF generator has not loaded. Please refresh the page and try again.");
+            return;
+        }
+
+        console.log("PDF BUTTON CLICKED");
+
+        // Create the patient document
+        const pdfWindow = createPlanDocumentWindow();
+
+        setTimeout(function() {
+
+            // Create a container on the MAIN page
+            const pdfContent = document.createElement("div");
+
+            pdfContent.style.cssText = `
+                position: relative;
+                width: 718px;
+                box-sizing: border-box;
+                background: white;
+                color: #222;
+                font-family: Arial, sans-serif;
+                font-size: 12px;
+                margin: 20px auto;
+                padding: 0;
+            `;
+
+            // Copy the patient document content
+            pdfContent.innerHTML =
+                pdfWindow.document.body.innerHTML;
+
+            // Copy the print styling
+            const printStyle =
+                pdfWindow.document.querySelector("style");
+
+            const copiedStyle =
+                document.createElement("style");
+
+            copiedStyle.textContent =
+                printStyle.textContent;
+
+            document.head.appendChild(copiedStyle);
+
+            // Add the content to the main page
+            document.body.appendChild(pdfContent);
+
+            console.log(
+                "PDF container dimensions:",
+                pdfContent.getBoundingClientRect()
             );
 
-        }
-    );
+            // Generate the PDF
+            html2pdf()
+                .set({
+
+                    margin: 10,
+
+                    filename: "Colon-Quest-Patient-Plan.pdf",
+
+                    image: {
+                        type: "jpeg",
+                        quality: 0.98
+                    },
+
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: "#ffffff"
+                    },
+
+                    jsPDF: {
+                        unit: "mm",
+                        format: "a4",
+                        orientation: "portrait"
+                    },
+
+                    pagebreak: {
+                        mode: ["css", "legacy"]
+                    }
+
+                })
+
+                .from(pdfContent)
+
+                .save()
+
+                .then(function() {
+
+                    pdfContent.remove();
+                    copiedStyle.remove();
+                    pdfWindow.close();
+
+                    console.log("PDF generated successfully");
+
+                })
+
+                .catch(function(error) {
+
+                    pdfContent.remove();
+                    copiedStyle.remove();
+                    pdfWindow.close();
+
+                    console.error(
+                        "PDF generation error:",
+                        error
+                    );
+
+                    alert("There was a problem generating your PDF.");
+
+                });
+
+        }, 500);
+
+    });
+
+
+
+
 
 
 // =========================
