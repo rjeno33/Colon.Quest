@@ -4138,6 +4138,7 @@ profileSelect.addEventListener(
 
         populateSites();
         populatePreps();
+        updateMedicationVisibility();
 
 
         // Clear any existing plan
