@@ -4488,6 +4488,8 @@ document
     });
 
 
+
+
 // =========================
 // Medication visibility
 // =========================
@@ -4497,37 +4499,58 @@ function updateMedicationVisibility() {
     const medications = activeProfile.medications || {};
 
     // Show or hide individual medication options
-    document.getElementById("ironOption").style.display =
-        medications.iron && medications.iron.enabled ? "block" : "none";
 
-    document.getElementById("mounjaroOption").style.display =
-        medications.mounjaro && medications.mounjaro.enabled ? "block" : "none";
+    const medicationOptions = {
+        iron: "ironOption",
+        mounjaro: "mounjaroOption",
+        loperamide: "loperamideOption",
+        ramipril: "ramiprilOption",
+        codeine: "codeineOption",
+        fybogel: "fybogelOption",
+        nsaids: "nsaidsOption"
+    };
 
-    document.getElementById("loperamideOption").style.display =
-        medications.loperamide && medications.loperamide.enabled ? "block" : "none";
+    Object.entries(medicationOptions).forEach(function([medication, elementId]) {
 
-    document.getElementById("ramiprilOption").style.display =
-        medications.ramipril && medications.ramipril.enabled ? "block" : "none";
+        const element = document.getElementById(elementId);
+
+        if (!element) return;
+
+        element.style.display =
+            medications[medication] && medications[medication].enabled
+                ? "block"
+                : "none";
+
+    });
 
 
     // Check whether standard medications are enabled
+
     const hasMedication = Object.values(medications).some(function(medication) {
         return medication.enabled;
     });
 
+
     // Check whether steroids are enabled for this profile
+
     const hasSteroids =
         activeProfile.steroids && activeProfile.steroids.enabled;
 
-    // Show the overall section if either is available
+
+    // Show or hide the overall medication section
+
     medicationSections.style.display =
         (hasMedication || hasSteroids) ? "block" : "none";
 
+
     // Show or hide the steroid option
+
     document.getElementById("steroidSelect").closest("label").style.display =
         hasSteroids ? "flex" : "none";
 
 }
+
+
 
 
 // =========================
