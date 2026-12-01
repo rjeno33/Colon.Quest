@@ -1061,6 +1061,9 @@ const clearDateButton =
 const plan =
     document.getElementById("plan");
 
+const medicationSections =
+    document.getElementById("medicationSections");
+
 const ironSelect =
     document.getElementById("ironSelect");
 
