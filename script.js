@@ -351,6 +351,10 @@ medications: {
 
 },
 
+    steroids: {
+    enabled: true
+},
+
     // =========================
 // Diabetes protocols
 // =========================
