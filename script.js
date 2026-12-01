@@ -4071,16 +4071,25 @@ function updateMedicationVisibility() {
     document.getElementById("ramiprilOption").style.display =
         medications.ramipril && medications.ramipril.enabled ? "block" : "none";
 
-    // Show the overall section if at least one medication is enabled
+
+    // Check whether standard medications are enabled
     const hasMedication = Object.values(medications).some(function(medication) {
         return medication.enabled;
     });
 
+    // Check whether steroids are enabled for this profile
+    const hasSteroids =
+        activeProfile.steroids && activeProfile.steroids.enabled;
+
+    // Show the overall section if either is available
     medicationSections.style.display =
-        hasMedication ? "block" : "none";
+        (hasMedication || hasSteroids) ? "block" : "none";
+
+    // Show or hide the steroid option
+    document.getElementById("steroidSelect").closest("label").style.display =
+        hasSteroids ? "flex" : "none";
 
 }
-
 
 
 // =========================
