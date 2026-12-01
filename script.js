@@ -2,6 +2,444 @@
 //  Profiles
 /// ==============
 
+// =========================
+// CHESTERFIELD PROFILE
+// =========================
+
+const chesterfieldProfile = {
+
+    name: "Chesterfield",
+
+    minAppointmentTime: "08:00",
+    maxAppointmentTime: "17:29",
+
+    // =========================
+    // MEDICATIONS
+    // =========================
+
+    medications: {
+
+        iron: {
+            enabled: true,
+            stopDaysBefore: 7,
+            instruction: "Stop taking oral iron."
+        },
+
+        loperamide: {
+            enabled: true,
+            stopDaysBefore: 5,
+            instruction: "Stop taking loperamide."
+        },
+
+        codeine: {
+            enabled: true,
+            stopDaysBefore: 5,
+            instruction: "Stop taking codeine."
+        },
+
+        fybogel: {
+            enabled: true,
+            stopDaysBefore: 3,
+            instruction: "Stop taking Fybogel."
+        },
+
+        nsaids: {
+            enabled: true,
+            stopDaysBefore: 1,
+            instruction: "Stop taking NSAIDs."
+        }
+
+    },
+
+    // =========================
+    // HOSPITAL SITES
+    // =========================
+
+    hospitalSites: [
+        "Chesterfield Royal Hospital"
+    ],
+
+    // =========================
+    // PATIENT INFORMATION
+    // =========================
+
+    patientInformation: {
+
+        lowResidueDiet: {
+            enabled: true
+        }
+
+    },
+
+    // =========================
+    // BOWEL PREPARATIONS
+    // =========================
+
+    bowelPreps: {
+
+        // =========================
+        // MOVIPREP
+        // =========================
+
+        moviprep: {
+
+            name: "Moviprep",
+
+            dietStartDays: 3,
+
+            regimens: {
+
+                am: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "09:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "17:00",
+                            text: "Prepare Dose 1 of Moviprep by dissolving the sachets in 1 litre of water and drink.",
+                            additionalWater: 500
+                        },
+
+                        {
+                            dayBefore: 1,
+                            time: "20:00",
+                            text: "Prepare Dose 2 of Moviprep by dissolving the sachets in 1 litre of water and drink.",
+                            additionalWater: 500
+                        }
+
+                    ]
+
+                },
+
+                pm: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "13:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "19:00",
+                            text: "Prepare Dose 1 of Moviprep by dissolving the sachets in 1 litre of water and drink.",
+                            additionalWater: 500
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "06:00",
+                            text: "Prepare Dose 2 of Moviprep by dissolving the sachets in 1 litre of water and drink.",
+                            additionalWater: 500
+                        }
+
+                    ]
+
+                }
+
+            }
+
+        },
+
+
+        // =========================
+        // PICOLAX
+        // =========================
+
+        picolax: {
+
+            name: "Picolax",
+
+            dietStartDays: 3,
+
+            regimens: {
+
+                am: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "14:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    dailyFluidInstruction: {
+                        startDaysBefore: 3,
+                        instruction: "Drink 250ml of clear fluids every hour during waking hours."
+                    },
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "17:00",
+                            text: "Dissolve your first sachet of Picolax in 500ml of water and drink."
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "06:00",
+                            text: "Dissolve your second sachet of Picolax in 500ml of water and drink."
+                        }
+
+                    ]
+
+                },
+
+                pm: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "14:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    dailyFluidInstruction: {
+                        startDaysBefore: 3,
+                        instruction: "Drink 250ml of clear fluids every hour during waking hours."
+                    },
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "17:00",
+                            text: "Dissolve your first sachet of Picolax in 500ml of water and drink."
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "06:00",
+                            text: "Dissolve your second sachet of Picolax in 500ml of water and drink."
+                        }
+
+                    ]
+
+                }
+
+            }
+
+        },
+
+
+        // =========================
+        // PLENVU
+        // =========================
+
+        plenvu: {
+
+            name: "Plenvu",
+
+            dietStartDays: 3,
+
+            regimens: {
+
+                am: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "09:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "18:00",
+                            text: "Dissolve Dose 1 of Plenvu in 500ml of water and drink over 30 minutes.",
+                            additionalWater: 500
+                        },
+
+                        {
+                            dayBefore: 1,
+                            time: "20:00",
+                            text: "Dissolve Dose 2 of Plenvu in 500ml of water and drink over 30 minutes.",
+                            additionalWater: 500
+                        }
+
+                    ]
+
+                },
+
+                pm: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "13:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "18:00",
+                            text: "Dissolve Dose 1 of Plenvu in 500ml of water and drink over 30 minutes.",
+                            additionalWater: 500
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "06:00",
+                            text: "Dissolve Dose 2 of Plenvu in 500ml of water and drink over 30 minutes.",
+                            additionalWater: 500
+                        }
+
+                    ]
+
+                }
+
+            }
+
+        },
+
+
+        // =========================
+        // EXTENDED MOVIPREP
+        // =========================
+
+        extendedMoviprep: {
+
+            name: "Extended Moviprep",
+
+            dietStartDays: 5,
+
+            medicationOverrides: {
+
+                fybogel: {
+                    stopDaysBefore: 5,
+                    instruction: "Stop taking Fybogel."
+                }
+
+            },
+
+            regimens: {
+
+                am: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "09:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "14:00",
+                            text: "Prepare Dose 1 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes."
+                        },
+
+                        {
+                            dayBefore: 1,
+                            time: "17:00",
+                            text: "Prepare Dose 2 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes.",
+                            additionalWater: 1000
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "06:00",
+                            text: "Prepare Dose 3 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes."
+                        }
+
+                    ]
+
+                },
+
+                pm: {
+
+                    fixedPrepTimes: true,
+
+                    fastingTime: "13:00",
+
+                    medications: [],
+
+                    waterTasks: false,
+                    sennaTasks: false,
+                    waterAfterPrep: false,
+
+                    clearFluidsStopHoursBefore: 2,
+
+                    prepSchedule: [
+
+                        {
+                            dayBefore: 1,
+                            time: "17:00",
+                            text: "Prepare Dose 1 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes."
+                        },
+
+                        {
+                            dayBefore: 1,
+                            time: "19:00",
+                            text: "Prepare Dose 2 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes.",
+                            additionalWater: 1000
+                        },
+
+                        {
+                            dayBefore: 0,
+                            time: "08:00",
+                            text: "Prepare Dose 3 of Moviprep by dissolving the sachets in 1 litre of water. Drink one glass every 15 minutes."
+                        }
+
+                    ]
+
+                }
+
+            }
+
+
 // ========================
 // TEST FIXED PROFILE
 // ========================
