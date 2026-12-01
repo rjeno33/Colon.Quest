@@ -439,6 +439,17 @@ const chesterfieldProfile = {
 
             }
 
+        } 
+
+    } 
+
+}; 
+
+
+// ========================
+// TEST FLEXIBLE PROFILE
+// ========================
+
 
 
 
