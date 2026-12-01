@@ -4046,7 +4046,36 @@ document
     });
 
 
+// =========================
+// Medication visibility
+// =========================
 
+function updateMedicationVisibility() {
+
+    const medications = activeProfile.medications || {};
+
+    // Show or hide individual medication options
+    document.getElementById("ironOption").style.display =
+        medications.iron && medications.iron.enabled ? "block" : "none";
+
+    document.getElementById("mounjaroOption").style.display =
+        medications.mounjaro && medications.mounjaro.enabled ? "block" : "none";
+
+    document.getElementById("loperamideOption").style.display =
+        medications.loperamide && medications.loperamide.enabled ? "block" : "none";
+
+    document.getElementById("ramiprilOption").style.display =
+        medications.ramipril && medications.ramipril.enabled ? "block" : "none";
+
+    // Show the overall section if at least one medication is enabled
+    const hasMedication = Object.values(medications).some(function(medication) {
+        return medication.enabled;
+    });
+
+    medicationSections.style.display =
+        hasMedication ? "block" : "none";
+
+}
 
 
 
