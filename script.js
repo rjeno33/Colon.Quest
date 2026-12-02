@@ -37,11 +37,23 @@ const chesterfieldProfile = {
             instruction: "Stop taking codeine."
         },
 
-        fybogel: {
-            enabled: true,
-            stopDaysBefore: 3,
-            instruction: "Stop taking Fybogel."
-        },
+fybogel: {
+
+    enabled: true,
+
+    stopDaysBefore: 3,
+
+    instruction: "Stop taking Fybogel.",
+
+    prepOverrides: {
+
+        extended: {
+            stopDaysBefore: 5
+        }
+
+    }
+
+},
 
         nsaids: {
             enabled: true,
@@ -2342,14 +2354,31 @@ function getMedicationTasks(day) {
             continue;
         }
 
-        if (day === -medication.stopDaysBefore) {
+// Start with the medication's default stop time
+let stopDaysBefore = medication.stopDaysBefore;
 
-            medicationTasks.push({
-                type: "medication",
-                text: medication.instruction
-            });
+// Check whether this preparation has a specific override
+const selectedPrep = prepSelect.value;
 
-        }
+if (
+    medication.prepOverrides &&
+    medication.prepOverrides[selectedPrep]
+) {
+
+    stopDaysBefore =
+        medication.prepOverrides[selectedPrep].stopDaysBefore;
+
+}
+
+// Add the instruction on the correct day
+if (day === -stopDaysBefore) {
+
+    medicationTasks.push({
+        type: "medication",
+        text: medication.instruction
+    });
+
+}
 
     }
 
