@@ -95,13 +95,12 @@ prepOverrides: {
 
             name: "Moviprep",
 
-            dietStartDays: 3,
-
             regimens: {
 
                 am: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 3,
 
                     fastingTime: "09:00",
 
@@ -136,7 +135,7 @@ prepOverrides: {
                 pm: {
 
                     fixedPrepTimes: true,
-
+                     dietStartDays: 3,
                     fastingTime: "13:00",
 
                     medications: [],
@@ -180,13 +179,12 @@ prepOverrides: {
 
             name: "Picolax",
 
-            dietStartDays: 3,
-
             regimens: {
 
                 am: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 3,
 
                     fastingTime: "14:00",
 
@@ -224,7 +222,7 @@ prepOverrides: {
                 pm: {
 
                     fixedPrepTimes: true,
-
+                    dietStartDays: 3,
                     fastingTime: "14:00",
 
                     medications: [],
@@ -271,13 +269,12 @@ prepOverrides: {
 
             name: "Plenvu",
 
-            dietStartDays: 3,
-
             regimens: {
 
                 am: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 3,
 
                     fastingTime: "09:00",
 
@@ -312,6 +309,7 @@ prepOverrides: {
                 pm: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 3,
 
                     fastingTime: "13:00",
 
@@ -356,8 +354,6 @@ prepOverrides: {
 
             name: "Extended Moviprep",
 
-            dietStartDays: 5,
-
             medicationOverrides: {
 
                 fybogel: {
@@ -372,6 +368,7 @@ prepOverrides: {
                 am: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 5,
 
                     fastingTime: "09:00",
 
@@ -411,6 +408,7 @@ prepOverrides: {
                 pm: {
 
                     fixedPrepTimes: true,
+                    dietStartDays: 5,
 
                     fastingTime: "13:00",
 
