@@ -11,7 +11,7 @@ const chesterfieldProfile = {
     name: "Chesterfield",
 
     minAppointmentTime: "08:00",
-    maxAppointmentTime: "17:29",
+    maxAppointmentTime: "16:59",
 
     // =========================
     // MEDICATIONS
