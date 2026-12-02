@@ -3198,6 +3198,33 @@ tasks.push(...diabetesTasks);
 
 tasks.push(...anticoagulationTasks);
 
+    // =========================
+// Daily fluid instruction
+// =========================
+
+const dailyFluid =
+    activeProfile.currentRegimen.dailyFluidInstruction;
+
+if (
+    dailyFluid &&
+    dailyFluid.startDaysBefore >= 1
+) {
+
+    tasks.push({
+
+        id:
+            dayId +
+            "-daily-fluid",
+
+        text:
+            dailyFluid.instruction,
+
+        type: "water"
+
+    });
+
+}
+
 
 
     // =========================
