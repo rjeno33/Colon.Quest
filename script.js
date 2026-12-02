@@ -3501,13 +3501,14 @@ tasks.push({
 
     text:
 
-        stopDrinking.toLocaleTimeString(
-            [],
-            {
-                hour: "2-digit",
-                minute: "2-digit"
-            }
-        ) +
+stopDrinking.toLocaleTimeString(
+    "en-GB",
+    {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    }
+) +
 
         " Stop drinking. Do not eat or drink anything else until your appointment.",
 
@@ -3526,13 +3527,14 @@ tasks.push({
         "Attend " +
         siteSelect.value +
         " endoscopy unit at " +
-        arrivalTime.toLocaleTimeString(
-            [],
-            {
-                hour: "2-digit",
-                minute: "2-digit"
-            }
-        ) +
+arrivalTime.toLocaleTimeString(
+    "en-GB",
+    {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    }
+) +
         ", 30 minutes before your scheduled appointment",
 
     type: "end"
