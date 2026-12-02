@@ -3090,6 +3090,34 @@ if (
     });
 
 }
+    // =========================
+// Daily fluid instruction
+// =========================
+
+const dailyFluid =
+    activeProfile.currentRegimen.dailyFluidInstruction;
+
+if (
+    dailyFluid &&
+    day <= dailyFluid.startDaysBefore &&
+    day >= 0
+) {
+
+    tasks.push({
+
+        id:
+            dayId +
+            "-daily-fluid",
+
+        text:
+            dailyFluid.instruction,
+
+        type: "water"
+
+    });
+
+}
+
 
 
     if (tasks.length === 0) {
@@ -3124,33 +3152,6 @@ if (
 
 }
 
-// =========================
-// Daily fluid instruction
-// =========================
-
-const dailyFluid =
-    activeProfile.currentRegimen.dailyFluidInstruction;
-
-if (
-    dailyFluid &&
-    day <= dailyFluid.startDaysBefore &&
-    day >= 0
-) {
-
-    tasks.push({
-
-        id:
-            dayId +
-            "-daily-fluid",
-
-        text:
-            dailyFluid.instruction,
-
-        type: "water"
-
-    });
-
-}
 
 
 // =========================
