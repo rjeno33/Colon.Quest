@@ -45,13 +45,11 @@ fybogel: {
 
     instruction: "Stop taking Fybogel.",
 
-    prepOverrides: {
-
-        extended: {
-            stopDaysBefore: 5
-        }
-
+prepOverrides: {
+    extendedMoviprep: {
+        stopDaysBefore: 5
     }
+}
 
 },
 
